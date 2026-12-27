@@ -6,6 +6,8 @@ import { Toaster } from "react-hot-toast";
 
 import "./index.css";
 
+import Preview from "./pages/Preview";
+
 import App from "./App.jsx";
 
 import AuthPage from "./pages/AuthPage.jsx";
@@ -51,9 +53,9 @@ function Main() {
 createRoot(document.getElementById("root")).render(
   <StrictMode>
 
-    <AuthProvider>
+    {document.querySelector('meta[name="app-preview"]') ? <Preview /> : <AuthProvider>
       <Main />
-    </AuthProvider>
+    </AuthProvider>}
 
     <Toaster
       position="top-center"
