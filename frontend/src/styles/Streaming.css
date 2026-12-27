@@ -1,0 +1,359 @@
+/* ================================
+   REAL TIME STREAMING
+================================ */
+
+.streaming-row {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+
+  animation: streamEntry 0.25s ease;
+}
+
+.streaming-row .message-body {
+  min-width: 0;
+
+  flex: 1;
+
+  max-width: calc(100% - 60px);
+}
+
+.streaming-row .message-robot {
+  filter: drop-shadow(
+    0 4px 12px rgba(20, 184, 166, 0.18)
+  );
+}
+
+/* GENERATING BADGE */
+
+.streaming-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  color: var(--accent);
+
+  background: rgba(20, 184, 166, 0.09);
+
+  border: 1px solid rgba(20, 184, 166, 0.15);
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+}
+
+.streaming-status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #10b981;
+
+  border-radius: 50%;
+
+  animation: streamingPulse 1.4s infinite;
+}
+
+/* LIVE TEXT */
+
+.live-stream-content {
+  position: relative;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  color: var(--text);
+
+  overflow-wrap: anywhere;
+
+  min-height: 28px;
+}
+
+.live-stream-content > p:nth-last-child(2) {
+  display: inline;
+
+  margin-bottom: 0;
+}
+
+/* BLINKING CURSOR */
+
+.streaming-cursor {
+  display: inline-block;
+
+  width: 8px;
+  height: 19px;
+
+  background: #14b8a6;
+
+  border-radius: 3px;
+
+  margin-left: 4px;
+
+  vertical-align: middle;
+
+  animation: cursorBlink 0.85s infinite;
+
+  box-shadow: 0 0 8px #14b8a640;
+}
+
+@keyframes cursorBlink {
+  0%, 45% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes streamingPulse {
+  0%, 100% {
+    transform: scale(1);
+
+    opacity: 1;
+
+    box-shadow: 0 0 0 0 #10b98140;
+  }
+
+  50% {
+    transform: scale(1.2);
+
+    opacity: 0.65;
+
+    box-shadow: 0 0 0 6px #10b98100;
+  }
+}
+
+@keyframes streamEntry {
+  from {
+    opacity: 0;
+
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   SMART SCROLL
+================================ */
+
+.chat-window .chat-scroll {
+  scroll-behavior: auto;
+
+  overscroll-behavior: contain;
+}
+
+.chat-window .chat-bottom {
+  position: relative;
+
+  flex-shrink: 0;
+}
+
+.scroll-bottom-btn {
+  position: absolute;
+
+  top: -48px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 50%;
+
+  z-index: 10;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.16);
+
+  transition: all 0.25s ease;
+}
+
+.scroll-bottom-btn:hover {
+  color: var(--accent);
+
+  border-color: #14b8a680;
+
+  transform: translateX(-50%) translateY(-3px);
+}
+
+/* ================================
+   STOP GENERATING
+================================ */
+
+.chat-bottom .stop-response-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+}
+
+.chat-bottom .stop-response-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 11px 20px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.08);
+
+  transition: all 0.25s;
+}
+
+.chat-bottom .stop-response-btn:hover {
+  background: #ef44440d;
+
+  border-color: #ef444450;
+
+  color: #ef4444;
+}
+
+/* ================================
+   STREAMING CODE BLOCKS
+================================ */
+
+.live-stream-content pre {
+  width: 100%;
+
+  max-width: 100%;
+
+  padding: 20px;
+
+  border-radius: 17px;
+
+  overflow-x: auto;
+
+  background: #0b1219;
+
+  border: 1px solid #ffffff12;
+}
+
+.live-stream-content pre code {
+  font-family: Consolas, monospace;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  color: #e2e8f0;
+}
+
+/* ================================
+   LIGHT MODE
+================================ */
+
+.light .streaming-status {
+  color: #047857;
+
+  background: #ecfdf5;
+
+  border-color: #a7f3d0;
+}
+
+.light .streaming-cursor {
+  background: #059669;
+}
+
+.light .scroll-bottom-btn {
+  background: white;
+
+  border-color: #e2e8f0;
+
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+  .streaming-row .message-body {
+    max-width: calc(100% - 44px);
+  }
+
+  .streaming-status {
+    gap: 5px;
+
+    padding: 4px 8px;
+
+    font-size: 10px;
+  }
+
+  .streaming-status-dot {
+    height: 6px;
+    width: 6px;
+  }
+
+  .streaming-cursor {
+    width: 6px;
+    height: 17px;
+  }
+
+  .live-stream-content {
+    font-size: 15px;
+
+    line-height: 1.8;
+  }
+
+  .live-stream-content pre {
+    padding: 15px;
+  }
+
+  .live-stream-content pre code {
+    font-size: 13px;
+  }
+
+  .scroll-bottom-btn {
+    width: 38px;
+    height: 38px;
+
+    top: -44px;
+  }
+
+  .chat-bottom .stop-response-btn {
+    padding: 10px 16px;
+
+    font-size: 12px;
+  }
+
+  .chat-bottom .stop-response-container {
+    margin-bottom: 10px;
+  }
+}

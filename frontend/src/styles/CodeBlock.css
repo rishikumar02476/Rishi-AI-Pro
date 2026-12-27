@@ -1,0 +1,624 @@
+/* ======================================
+   RISHI AI PRO - CODE EDITOR
+====================================== */
+
+.rishi-markdown-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.rishi-markdown-content > :first-child {
+  margin-top: 0;
+}
+
+.rishi-markdown-content > :last-child {
+  margin-bottom: 0;
+}
+
+.message-row .message-body,
+.message-row .message-content,
+.message-row .ai-message {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ======================================
+   EDITOR CONTAINER
+====================================== */
+
+.rishi-code-editor {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 22px 0;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid #2b3441;
+  border-radius: 17px;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  color: #e6edf3;
+  box-sizing: border-box;
+}
+
+.rishi-code-editor * {
+  box-sizing: border-box;
+}
+
+/* ======================================
+   TOOLBAR
+====================================== */
+
+.rishi-code-toolbar {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #28313d;
+}
+
+.rishi-code-language {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.rishi-code-language > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rishi-code-language svg {
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+/* ======================================
+   WINDOW DOTS
+====================================== */
+
+.editor-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+
+.editor-traffic-lights span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.editor-red {
+  background: #ff5f57;
+}
+
+.editor-yellow {
+  background: #febc2e;
+}
+
+.editor-green {
+  background: #28c840;
+}
+
+/* ======================================
+   ACTION BUTTONS
+====================================== */
+
+.rishi-code-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rishi-code-editor .editor-action {
+  width: 33px;
+  height: 33px;
+  min-width: 33px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #9ca9ba;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.rishi-code-editor .editor-action:hover {
+  background: #293341;
+  color: #ffffff;
+}
+
+.rishi-code-editor .editor-action.editor-active {
+  background: rgba(16, 185, 129, 0.13);
+  color: #34d399;
+}
+
+.rishi-code-editor button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rishi-code-editor button:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.editor-divider {
+  width: 1px;
+  height: 21px;
+  background: #354052;
+  margin: 0 5px;
+}
+
+/* ======================================
+   COPY CODE BUTTON
+====================================== */
+
+.rishi-code-editor .editor-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 12px;
+  background: #24303c;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid #354052;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.rishi-code-editor .editor-copy-btn:hover {
+  background: #334155;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.rishi-code-editor .editor-copy-btn.editor-copied {
+  background: #064e3b;
+  border-color: #059669;
+  color: #6ee7b7;
+}
+
+/* ======================================
+   CODE AREA
+====================================== */
+
+.rishi-code-body {
+  width: 100%;
+  max-height: 550px;
+  overflow: auto;
+  background: #0d1117;
+  scrollbar-width: thin;
+  scrollbar-color: #3d4959 #0d1117;
+  overscroll-behavior: contain;
+}
+
+.rishi-code-body:focus-visible {
+  outline: 1px solid #059669;
+  outline-offset: -2px;
+}
+
+.rishi-code-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.rishi-code-body::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.rishi-code-body::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #374151;
+}
+
+.rishi-code-body::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.rishi-code-editor .rishi-code-body pre {
+  margin: 0 !important;
+  background: #0d1117 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.rishi-code-editor .rishi-code-body pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  line-height: 1.8 !important;
+}
+
+.rishi-code-body ::selection {
+  background: #264f78;
+  color: #ffffff;
+}
+
+/* ======================================
+   EDITOR FOOTER
+====================================== */
+
+.rishi-code-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 17px;
+  background: #121820;
+  border-top: 1px solid #27303b;
+  font-size: 11px;
+  font-family: Consolas, monospace;
+  color: #94a3b8;
+}
+
+.editor-footer-left,
+.editor-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.editor-footer-left {
+  gap: 7px;
+}
+
+.editor-status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+/* ======================================
+   FULLSCREEN EDITOR
+====================================== */
+
+.rishi-editor-dialog {
+  position: fixed;
+  inset: 0;
+  width: 95vw;
+  height: 92dvh;
+  max-width: 1600px;
+  max-height: 95dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #374151;
+  border-radius: 18px;
+  background: #0d1117;
+  overflow: hidden;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.4);
+}
+
+.rishi-editor-dialog::backdrop {
+  background: rgba(2, 6, 15, 0.76);
+  backdrop-filter: blur(7px);
+}
+
+.rishi-editor-dialog[open] {
+  animation: editorOpen 0.22s ease;
+}
+
+.rishi-editor-dialog .rishi-code-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+}
+
+.rishi-editor-dialog .rishi-code-body {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+.rishi-editor-dialog .rishi-code-toolbar,
+.rishi-editor-dialog .rishi-code-footer {
+  flex-shrink: 0;
+}
+
+@keyframes editorOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ======================================
+   INLINE CODE
+====================================== */
+
+.rishi-markdown-content :not(pre) > code.rishi-inline-code {
+  display: inline;
+  background: rgba(16, 185, 129, 0.11);
+  color: #047857;
+  padding: 3px 7px;
+  border: 1px solid rgba(16, 185, 129, 0.17);
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 600;
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* ======================================
+   MARKDOWN FORMATTING
+====================================== */
+
+.rishi-markdown-content h1 {
+  font-size: 26px;
+  font-weight: 750;
+  margin: 28px 0 15px;
+  line-height: 1.4;
+}
+
+.rishi-markdown-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 25px 0 13px;
+  line-height: 1.4;
+}
+
+.rishi-markdown-content h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 22px 0 12px;
+  line-height: 1.5;
+}
+
+.rishi-markdown-content p {
+  margin: 12px 0;
+  line-height: 1.85;
+}
+
+.rishi-markdown-content ul,
+.rishi-markdown-content ol {
+  padding-left: 25px;
+  margin: 15px 0;
+}
+
+.rishi-markdown-content li {
+  margin: 7px 0;
+}
+
+.rishi-markdown-content hr {
+  border: none;
+  height: 1px;
+  background: #dce3eb;
+  margin: 25px 0;
+}
+
+.rishi-markdown-link {
+  color: #059669;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rishi-markdown-link:hover {
+  text-decoration: underline;
+}
+
+.rishi-markdown-quote {
+  border-left: 4px solid #10b981;
+  margin: 18px 0;
+  padding: 10px 18px;
+  background: rgba(16, 185, 129, 0.07);
+  border-radius: 0 10px 10px 0;
+}
+
+/* ======================================
+   PROFESSIONAL TABLE
+====================================== */
+
+.rishi-markdown-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid #dce4ea;
+  border-radius: 13px;
+}
+
+.rishi-markdown-table-wrapper .rishi-markdown-table {
+  width: 100%;
+  min-width: 380px;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+}
+
+.rishi-markdown-table th {
+  text-align: left;
+  padding: 14px 17px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.rishi-markdown-table td {
+  padding: 14px 17px;
+  border-top: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.rishi-markdown-table tbody tr:hover {
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* ======================================
+   DARK MODE
+====================================== */
+
+.dark .rishi-markdown-content :not(pre) > code.rishi-inline-code,
+[data-theme="dark"] .rishi-markdown-content :not(pre) > code.rishi-inline-code {
+  color: #6ee7b7;
+}
+
+.dark .rishi-markdown-table th,
+[data-theme="dark"] .rishi-markdown-table th {
+  background: #14352e;
+  color: #6ee7b7;
+}
+
+.dark .rishi-markdown-table td,
+[data-theme="dark"] .rishi-markdown-table td {
+  border-color: #334155;
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+  .rishi-code-toolbar {
+    padding: 9px 11px;
+    gap: 7px;
+  }
+
+  .editor-traffic-lights {
+    display: none;
+  }
+
+  .rishi-code-language {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .rishi-code-actions {
+    gap: 2px;
+  }
+
+  .rishi-code-editor .editor-action {
+    width: 31px;
+    height: 33px;
+    min-width: 31px;
+  }
+
+  .rishi-code-editor .editor-copy-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .rishi-code-body {
+    max-height: 420px;
+  }
+
+  .rishi-code-editor .rishi-code-body pre {
+    font-size: 13px !important;
+    padding: 17px 13px !important;
+  }
+
+  .rishi-code-footer {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .editor-footer-right {
+    gap: 10px;
+  }
+
+  .rishi-markdown-content {
+    font-size: 15px;
+  }
+
+  .rishi-markdown-content h1 {
+    font-size: 23px;
+  }
+
+  .rishi-markdown-content h2 {
+    font-size: 20px;
+  }
+
+  .rishi-editor-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    max-width: 100vw;
+    border-radius: 0;
+    border: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .rishi-code-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .rishi-code-language {
+    width: 100%;
+    padding: 3px 5px;
+  }
+
+  .rishi-code-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .rishi-code-editor .editor-action {
+    width: 36px;
+    height: 36px;
+  }
+
+  .editor-divider {
+    margin: 0 2px;
+  }
+
+  .rishi-code-editor {
+    border-radius: 13px;
+  }
+
+  .editor-footer-right span:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rishi-editor-dialog[open] {
+    animation: none;
+  }
+
+  .rishi-code-editor button {
+    transition: none;
+  }
+}

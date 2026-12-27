@@ -1,0 +1,72 @@
+.robot-container {
+  width: 175px;
+  height: 175px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.robot-background {
+  position: absolute;
+
+  width: 135px;
+  height: 135px;
+
+  background: rgba(20, 184, 166, 0.16);
+
+  filter: blur(40px);
+
+  border-radius: 50%;
+}
+
+.robot-image {
+  width: 165px;
+  height: 165px;
+
+  object-fit: contain;
+
+  position: relative;
+
+  z-index: 2;
+
+  filter: drop-shadow(
+    0 15px 20px rgba(0, 0, 0, 0.14)
+  );
+
+  transition: transform 0.3s ease;
+}
+
+.robot-image:hover {
+  transform: scale(1.05);
+}
+
+@media (max-height: 800px) {
+  .robot-container {
+    width: 125px;
+    height: 125px;
+
+    margin-bottom: 14px;
+  }
+
+  .robot-image {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .robot-container {
+    width: 130px;
+    height: 130px;
+  }
+
+  .robot-image {
+    width: 125px;
+    height: 125px;
+  }
+}
