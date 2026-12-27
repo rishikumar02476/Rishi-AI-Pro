@@ -662,3 +662,22 @@ body {
     transform: none;
   }
 }
+
+/* Keep the document still while chat and history scroll independently. */
+#root:has(> .app) {
+  min-height: 0;
+  position: fixed;
+  inset: var(--visible-top, 0px) 0 auto;
+  height: var(--visible-height, 100dvh);
+  overflow: hidden;
+}
+#root > .app { height: 100%; }
+.app .chat-scroll { overflow-anchor: none; }
+.app .chat-scroll .rishi-code-body { overscroll-behavior-y: auto; }
+.app .composer textarea { font-size: max(16px, 1em); }
+@media (max-width: 850px) {
+  .app .sidebar { top: var(--visible-top, 0px); height: var(--visible-height, 100dvh); }
+}
+@media (pointer: coarse) {
+  .app .chat-bottom .composer textarea { max-height: min(120px, calc(var(--visible-height, 100dvh) * .19)); }
+}

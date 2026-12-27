@@ -1,6 +1,6 @@
 import {
   Fragment,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -78,57 +78,39 @@ function ChatWindow({
     useState(false);
 
   const handleScroll = () => {
-    const container = scrollRef.current;
-
-    if (!container) return;
-
-    const distanceFromBottom =
-      container.scrollHeight -
-      container.scrollTop -
-      container.clientHeight;
-
-    const nearBottom = distanceFromBottom < 100;
-
-    autoScrollRef.current = nearBottom;
-
-    setShowScrollButton(!nearBottom);
+    const box = scrollRef.current;
+    if (!box) return;
+    const atBottom = box.scrollHeight - box.clientHeight - box.scrollTop <= 2;
+    autoScrollRef.current = atBottom;
+    setShowScrollButton(!atBottom);
   };
 
   const scrollToBottom = () => {
-    const container = scrollRef.current;
-
-    if (!container) return;
-
+    const box = scrollRef.current;
+    if (!box) return;
     autoScrollRef.current = true;
-
+    box.scrollTop = box.scrollHeight;
     setShowScrollButton(false);
-
-    container.scrollTo({
-      top: container.scrollHeight,
-      behavior: "smooth",
-    });
   };
 
-  useEffect(() => {
-    const container = scrollRef.current;
-
-    if (!container || !autoScrollRef.current) {
-      return;
+  // Follow new text only while the reader is at the bottom.
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    if (!box) return;
+    function follow() {
+      if (autoScrollRef.current) box.scrollTop = box.scrollHeight;
     }
+    follow();
+    const observer = new ResizeObserver(follow);
+    observer.observe(box);
+    observer.observe(box.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
 
-    const frame = requestAnimationFrame(() => {
-      if (autoScrollRef.current) {
-        container.scrollTop = container.scrollHeight;
-      }
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [
-    messages,
-    streamingText,
-    loading,
-    chatError,
-  ]);
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    if (box && autoScrollRef.current) box.scrollTop = box.scrollHeight;
+  }, [messages, streamingText, loading, chatError]);
 
   const handleSend = (...args) => {
     autoScrollRef.current = true;
@@ -286,6 +268,7 @@ function ChatWindow({
           <button
             type="button"
             className="scroll-bottom-btn"
+            onMouseDown={(event) => event.preventDefault()}
             onClick={scrollToBottom}
             aria-label="Scroll to latest message"
           >

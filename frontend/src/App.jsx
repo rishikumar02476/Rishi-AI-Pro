@@ -60,6 +60,39 @@ function sortChats(chats) {
 }
 
 function App() {
+  // The keyboard can pan the visual viewport without resizing the layout.
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const root = document.getElementById("root");
+    let frame;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (Math.abs(view.scale - 1) > 0.01) return;
+        root.style.setProperty("--visible-height", view.height + "px");
+        root.style.setProperty("--visible-top", view.offsetTop + "px");
+        const field = document.activeElement;
+        const home = field?.closest(".home");
+        if (home && field.id === "chat-input") {
+          const bottom = field.getBoundingClientRect().bottom;
+          const overflow = bottom - home.getBoundingClientRect().bottom;
+          if (overflow > 0) home.scrollTop += overflow + 12;
+        }
+      });
+    };
+    update();
+    view.addEventListener("resize", update);
+    view.addEventListener("scroll", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      view.removeEventListener("resize", update);
+      view.removeEventListener("scroll", update);
+      root.style.removeProperty("--visible-height");
+      root.style.removeProperty("--visible-top");
+    };
+  }, []);
+
   const { user, checkAuth } = useAuth();
 
   const [collapsed, setCollapsed] =
@@ -417,7 +450,7 @@ function App() {
     requestAnimationFrame(() => {
       document
         .getElementById("chat-input")
-        ?.focus();
+        ?.focus({ preventScroll: true });
     });
   }
 
@@ -522,7 +555,7 @@ function App() {
 
     document
       .getElementById("chat-input")
-      ?.focus();
+      ?.focus({ preventScroll: true });
   }
 
   // UPDATE SIDEBAR
@@ -959,7 +992,6 @@ function App() {
         ) : (
 
           <ChatWindow
-            key={activeChat?._id || "new-chat"}
             messages={messages}
             message={message}
             setMessage={setMessage}
